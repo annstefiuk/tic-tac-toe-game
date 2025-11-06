@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Крестики-Нолики | Онлайн Игра</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Крестики-Нолики</h1>
+            <p class="subtitle">Многопользовательская онлайн игра</p>
+        </header>
+
+        <!-- Экран меню -->
+        <div id="menuScreen" class="screen active">
+            <div class="menu-buttons">
+                <button id="createRoomBtn" class="btn btn-primary">
+                    <span class="btn-icon">➕</span>
+                    Создать комнату
+                </button>
+                <div class="divider">или</div>
+                <div class="join-room-section">
+                    <input type="text" id="roomIdInput" placeholder="Введите код комнаты" maxlength="6">
+                    <button id="joinRoomBtn" class="btn btn-secondary">
+                        <span class="btn-icon">🚪</span>
+                        Войти в комнату
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Экран ожидания -->
+        <div id="waitingScreen" class="screen">
+            <div class="waiting-content">
+                <div class="spinner"></div>
+                <h2>Ожидание второго игрока...</h2>
+                <div class="room-code-display">
+                    <p>Код комнаты:</p>
+                    <div class="room-code" id="roomCodeDisplay"></div>
+                    <button id="copyCodeBtn" class="btn btn-small">📋 Копировать</button>
+                </div>
+                <p class="hint">Отправьте код комнаты другу для игры</p>
+            </div>
+        </div>
+
+        <!-- Экран игры -->
+        <div id="gameScreen" class="screen">
+            <div class="game-info">
+                <div class="player-info">
+                    <div id="playerXInfo" class="player-card">
+                        <span class="player-symbol x-symbol">✕</span>
+                        <span class="player-label">Игрок X</span>
+                    </div>
+                    <div class="vs">VS</div>
+                    <div id="playerOInfo" class="player-card">
+                        <span class="player-symbol o-symbol">○</span>
+                        <span class="player-label">Игрок O</span>
+                    </div>
+                </div>
+
+                <div class="turn-indicator">
+                    <span id="turnText">Ходит:</span>
+                    <span id="currentPlayerSymbol" class="current-symbol">✕</span>
+                </div>
+            </div>
+
+            <div class="game-board" id="gameBoard">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+
+            <div class="game-actions">
+                <button id="restartBtn" class="btn btn-secondary">🔄 Новая игра</button>
+                <button id="leaveBtn" class="btn btn-danger">🚪 Выйти</button>
+            </div>
+        </div>
+
+        <!-- Модальное окно результата -->
+        <div id="resultModal" class="modal">
+            <div class="modal-content">
+                <h2 id="resultTitle"></h2>
+                <p id="resultMessage"></p>
+                <div class="modal-actions">
+                    <button id="playAgainBtn" class="btn btn-primary">Играть еще</button>
+                    <button id="exitBtn" class="btn btn-secondary">Выйти</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Уведомления -->
+        <div id="notification" class="notification"></div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

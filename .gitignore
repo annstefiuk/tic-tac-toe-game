@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+.env
+*.log
+.DS_Store
+desktop.ini
+replit-upload/
+replit-game.zip
+start-with-tunnel.bat
